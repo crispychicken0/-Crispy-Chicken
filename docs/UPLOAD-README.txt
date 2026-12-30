@@ -3,10 +3,10 @@ CRISPY CHICKEN – UPLOAD PACKAGE
 
 Files
 -----
-1. world.html
+1. web/world.html
    Crispy World customer-facing page.
 
-2. loyalty.html
+2. web/loyalty.html
    Loyalty balance page and admin controls.
 
 Upload location
