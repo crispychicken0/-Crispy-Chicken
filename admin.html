@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Branch Admin | Crispy Chicken</title><link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header><img src="./logo.webp" alt=""><div class="t"><b>BRANCH ADMIN</b><small id="who">Sign in to continue</small></div><a class="btn alt" href="./" target="_blank">View site</a><button class="alt" id="out" hidden>Sign out</button></header>
+<div class="wrap">
+ <form class="panel login" id="login"><h2>Admin sign in</h2><input id="email" type="email" placeholder="Email" autocomplete="username" required><input id="pass" type="password" placeholder="Password" autocomplete="current-password" required><button>Sign in</button><div class="note" id="loginMsg" role="alert"></div></form>
+ <div id="app" hidden>
+  <div class="panel stats" id="stats"></div>
+  <div class="panel"><div class="row"><input id="q" type="search" placeholder="Search branches" aria-label="Search branches"><button id="add" style="flex:0 0 auto">+ Add branch</button><button class="alt" id="export" style="flex:0 0 auto">Download backup</button></div>
+   <div class="note" id="msg" role="status"></div><div class="scroll"><table><thead><tr><th>Branch</th><th>Status</th><th>Map pin</th><th>On website</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+ </div>
+</div>
+<dialog id="dlg"><form id="form" class="form">
+ <h2 class="wide" id="title">Branch</h2>
+ <label>Name (English)<input name="name" required></label><label>Name (Arabic)<input name="name_ar" dir="rtl"></label>
+ <label>Emirate<select name="emirate" id="emirate"></select></label><label>Type<select name="kind"><option value="branch">Customer branch</option><option value="facility">Internal facility</option></select></label>
+ <label>Area (English)<input name="area"></label><label>Area (Arabic)<input name="area_ar" dir="rtl"></label>
+ <label>Address (English)<input name="address"></label><label>Address (Arabic)<input name="address_ar" dir="rtl"></label>
+ <label>Status<select name="status"><option value="unconfirmed">Not confirmed yet</option><option value="open">Open</option><option value="temporarily_closed">Temporarily closed</option><option value="coming_soon">Coming soon</option></select></label>
+ <label>Order in list<input name="sort_order" type="number" step="1" required></label>
+ <label>Phone<input name="phone" type="tel"></label><label>WhatsApp (with 971)<input name="whatsapp" type="tel"></label>
+ <label>Opening hours (English)<input name="hours" placeholder="Daily 11:00 – 02:00"></label><label>Opening hours (Arabic)<input name="hours_ar" dir="rtl"></label>
+ <div class="wide row"><label class="check"><input type="checkbox" name="services" value="dine_in">Dine-in</label><label class="check"><input type="checkbox" name="services" value="pickup">Pickup</label><label class="check"><input type="checkbox" name="services" value="delivery">Delivery</label></div>
+ <label class="wide">Google Maps link for the Directions button (optional)<input name="maps_url" type="url" placeholder="https://maps.app.goo.gl/…"></label>
+ <label class="wide">Set the pin: paste "24.355848, 54.484661" or a full Google Maps link, or click the map<input id="paste"><span class="note" id="pinMsg"></span></label>
+ <div class="wide" id="picker"></div>
+ <label>Latitude<input name="lat" type="number" step="any" min="22" max="27"></label><label>Longitude<input name="lng" type="number" step="any" min="51" max="57"></label>
+ <label class="check wide"><input type="checkbox" name="coords_verified">I checked this pin is at the branch entrance</label>
+ <label class="wide">Branch photo<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="note" id="photoMsg"></span></label>
+ <label class="check wide"><input type="checkbox" id="rmPhoto">Remove current photo</label>
+ <label class="check wide"><input type="checkbox" name="published">Show on the website</label>
+ <div class="wide note" id="formMsg" role="alert"></div>
+ <div class="wide row"><button id="save">Save</button><button type="button" class="alt" id="cancel">Cancel</button><button type="button" class="alt" id="del">Delete</button></div>
+</form></dialog>
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./shared.js"></script>
+<script src="./admin.js"></script>
+</body></html>
